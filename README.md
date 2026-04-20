@@ -27,7 +27,7 @@ A fully runnable application that uses an agent-style orchestration pipeline to 
 - `app/cli.py`: CLI runner
 - `app/static/index.html`: advanced frontend UI
 - `app/static/styles.css`: visual system, responsive layout, motion
-- `app/static/app.js`: live console wiring to `/analyze`
+- `app/static/app.js`: 3D UI + live console (demo mode or live `/analyze` via API base URL)
 - `scripts/generate_sample_data.py`: synthetic data generator
 - `examples/request.json`: ready analysis request
 - `tests/test_smoke.py`: smoke test
@@ -50,7 +50,13 @@ uvicorn app.main:app --reload --port 8000
 ```
 
 Open frontend at `http://127.0.0.1:8000/`.
-Open docs at `http://127.0.0.1:8000/docs`.
+
+## GitHub Pages (Static Frontend)
+
+- GitHub Pages deploys directly from `app/static` using `.github/workflows/pages.yml`.
+- In repository settings, set **Pages -> Source** to **GitHub Actions**.
+- On `github.io`, the app runs fully as static frontend + 3D UI.
+- Live API calls are optional: set **API Base URL** in the console panel to use your deployed backend.
 
 ### Optional persistence
 

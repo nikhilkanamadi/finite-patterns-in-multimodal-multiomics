@@ -1,10 +1,10 @@
-name: Deploy Docs (GitHub Pages)
+name: Deploy Frontend (GitHub Pages)
 
 on:
   push:
     branches: [main]
     paths:
-      - 'docs/**'
+      - 'app/static/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -31,16 +31,10 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Build with Jekyll
-        uses: actions/jekyll-build-pages@v1
-        with:
-          source: ./docs
-          destination: ./_site
-
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./_site
+          path: ./app/static
 
       - name: Deploy to GitHub Pages
         id: deployment

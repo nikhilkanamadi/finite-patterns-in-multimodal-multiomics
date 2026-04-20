@@ -4,6 +4,7 @@ let THREE = null;
 
 const requestBox = document.getElementById("requestJson");
 const responseBox = document.getElementById("responseJson");
+const apiBaseBox = document.getElementById("apiBase");
 const runBtn = document.getElementById("runBtn");
 const clearBtn = document.getElementById("clearBtn");
 const metrics = document.getElementById("metrics");
@@ -43,6 +44,43 @@ const fallbackRequest = {
     { name: "proteomics", path: "data/proteomics.csv" }
   ]
 };
+
+const demoResponse = {
+  run_id: "demo-run-github-pages",
+  persistence: { enabled: false, mode: "demo" },
+  result: {
+    summary: { modalities: 4, samples: 240, features_total: 2150 },
+    clustering: { n_clusters: 4, silhouette: 0.421 },
+    batch_effect: { risk_level: "moderate" },
+    interpretability: {
+      top_features_by_cluster_signal: [
+        { feature: "GATA3_expr", modality: "transcriptomics", signal_score: 0.812 },
+        { feature: "H3K27ac_peak_193", modality: "epigenomics", signal_score: 0.743 },
+        { feature: "MAPK1_phospho", modality: "proteomics", signal_score: 0.691 },
+        { feature: "MYC_copy_gain", modality: "genomics", signal_score: 0.662 },
+        { feature: "Lactate_pool", modality: "metabolomics", signal_score: 0.601 }
+      ]
+    }
+  }
+};
+
+function getApiBase() {
+  const fromInput = apiBaseBox?.value?.trim() || "";
+  if (fromInput) {
+    localStorage.setItem("ami_api_base", fromInput);
+    return fromInput.replace(/\/+$/, "");
+  }
+  const persisted = (localStorage.getItem("ami_api_base") || "").trim();
+  if (persisted && apiBaseBox && !apiBaseBox.value) {
+    apiBaseBox.value = persisted;
+  }
+  return persisted ? persisted.replace(/\/+$/, "") : "";
+}
+
+function apiUrl(path) {
+  const base = getApiBase();
+  return base ? `${base}${path}` : "";
+}
 
 const patternAtlas = {
   dimensionality_reduction: {
@@ -202,8 +240,13 @@ function updateLensNote(key) {
 }
 
 async function loadSample() {
+  const sampleUrl = apiUrl("/example-request");
+  if (!sampleUrl) {
+    requestBox.value = JSON.stringify(fallbackRequest, null, 2);
+    return;
+  }
   try {
-    const res = await fetch("/example-request");
+    const res = await fetch(sampleUrl);
     if (!res.ok) throw new Error("Could not load sample");
     const json = await res.json();
     requestBox.value = JSON.stringify(json, null, 2);
@@ -223,19 +266,25 @@ async function runAnalysis() {
 
   runBtn.disabled = true;
   runBtn.textContent = "Running...";
-  responseBox.textContent = "Executing /analyze...";
+  responseBox.textContent = "Running analysis...";
 
   try {
-    const res = await fetch("/analyze", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-
-    const raw = await res.json();
+    const analyzeUrl = apiUrl("/analyze");
+    let res = null;
+    let raw = null;
+    if (analyzeUrl) {
+      res = await fetch(analyzeUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      raw = await res.json();
+    } else {
+      raw = demoResponse;
+    }
     responseBox.textContent = JSON.stringify(annotateResponse(raw), null, 2);
 
-    if (!res.ok) {
+    if (res && !res.ok) {
       setMetrics();
       setFeatureAnnotations([]);
       return;
@@ -1154,12 +1203,20 @@ async function initBioScaleVisualizer() {
 runBtn.addEventListener("click", runAnalysis);
 clearBtn.addEventListener("click", () => {
   requestBox.value = "";
-  responseBox.textContent = "Awaiting run...";
+  responseBox.textContent = "Awaiting run (demo mode if API Base URL is empty)...";
   setMetrics();
   setFeatureAnnotations([]);
 });
+if (apiBaseBox) {
+  apiBaseBox.value = localStorage.getItem("ami_api_base") || "";
+  apiBaseBox.addEventListener("change", () => {
+    getApiBase();
+    loadSample();
+  });
+}
 setMetrics();
 setFeatureAnnotations([]);
+responseBox.textContent = "Awaiting run (demo mode if API Base URL is empty)...";
 loadSample();
 initNexusScene().catch((err) => {
   if (bioNote) {

@@ -390,6 +390,7 @@ label {
 }
 
 textarea,
+input,
 pre {
   width: 100%;
   min-height: 360px;
@@ -402,6 +403,11 @@ pre {
   font-size: 0.82rem;
   line-height: 1.45;
   padding: 0.8rem;
+}
+
+input {
+  min-height: auto;
+  padding: 0.75rem 0.8rem;
 }
 
 textarea {
