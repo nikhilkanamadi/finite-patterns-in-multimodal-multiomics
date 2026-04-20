@@ -1,0 +1,13 @@
+{
+  "sample_id_col": "sample_id",
+  "batch_col": "batch",
+  "n_components": 10,
+  "run_id": null,
+  "persist": false,
+  "modalities": [
+    {"name": "meta", "path": "data/meta.csv"},
+    {"name": "transcriptomics", "path": "data/transcriptomics.csv"},
+    {"name": "epigenomics", "path": "data/epigenomics.csv"},
+    {"name": "proteomics", "path": "data/proteomics.csv"}
+  ]
+}

@@ -1,0 +1,463 @@
+{
+  "summary": {
+    "modalities": 4,
+    "samples": 240,
+    "features_total": 89,
+    "embedding_components": 10,
+    "embedding_variance_explained": 0.2846465931272017
+  },
+  "modality_profiles": [
+    {
+      "name": "meta",
+      "n_samples": 240,
+      "n_features": 1,
+      "sparsity": 0.29166666666666663,
+      "missingness": 0.0,
+      "variance_median": 0.6419270833333334,
+      "confidence": 0.5546994646944985
+    },
+    {
+      "name": "transcriptomics",
+      "n_samples": 240,
+      "n_features": 40,
+      "sparsity": 0.0,
+      "missingness": 0.0,
+      "variance_median": 1.045397580275631,
+      "confidence": 0.8900052927165554
+    },
+    {
+      "name": "epigenomics",
+      "n_samples": 240,
+      "n_features": 28,
+      "sparsity": 0.4424107142857143,
+      "missingness": 0.0,
+      "variance_median": 0.3736964447173048,
+      "confidence": 0.3783858646074197
+    },
+    {
+      "name": "proteomics",
+      "n_samples": 191,
+      "n_features": 20,
+      "sparsity": 0.25654450261780104,
+      "missingness": 0.25654450261780104,
+      "variance_median": 1.478934979475345,
+      "confidence": 0.5254402725953545
+    }
+  ],
+  "batch_effect": {
+    "available": true,
+    "batch_silhouette": -0.003980277380997123,
+    "risk_level": "low",
+    "interpretation": "Higher means embedding is separable by batch labels and technical entanglement risk is higher."
+  },
+  "clustering": {
+    "n_clusters": 2,
+    "silhouette": 0.16881642091510335,
+    "cluster_sizes": {
+      "0": 122,
+      "1": 118
+    }
+  },
+  "interpretability": {
+    "top_features_by_cluster_signal": [
+      {
+        "feature": "meta__latent_cluster",
+        "signal_score": 1.8739115360686145,
+        "modality": "meta"
+      },
+      {
+        "feature": "transcriptomics__gene_0",
+        "signal_score": 0.7677797987369465,
+        "modality": "transcriptomics"
+      },
+      {
+        "feature": "transcriptomics__gene_4",
+        "signal_score": 0.6526384757543484,
+        "modality": "transcriptomics"
+      },
+      {
+        "feature": "transcriptomics__gene_1",
+        "signal_score": 0.6257444682228396,
+        "modality": "transcriptomics"
+      },
+      {
+        "feature": "transcriptomics__gene_3",
+        "signal_score": 0.6203318829662643,
+        "modality": "transcriptomics"
+      },
+      {
+        "feature": "transcriptomics__gene_2",
+        "signal_score": 0.6201559753119833,
+        "modality": "transcriptomics"
+      },
+      {
+        "feature": "transcriptomics__gene_5",
+        "signal_score": 0.5677796139171862,
+        "modality": "transcriptomics"
+      },
+      {
+        "feature": "proteomics__prot_0",
+        "signal_score": 0.21000783749139504,
+        "modality": "proteomics"
+      },
+      {
+        "feature": "epigenomics__peak_1",
+        "signal_score": 0.19145517118518518,
+        "modality": "epigenomics"
+      },
+      {
+        "feature": "epigenomics__peak_3",
+        "signal_score": 0.18770675949611565,
+        "modality": "epigenomics"
+      },
+      {
+        "feature": "proteomics__prot_2",
+        "signal_score": 0.17838118613749762,
+        "modality": "proteomics"
+      },
+      {
+        "feature": "epigenomics__peak_0",
+        "signal_score": 0.17377342436817916,
+        "modality": "epigenomics"
+      },
+      {
+        "feature": "epigenomics__peak_4",
+        "signal_score": 0.17101533870577543,
+        "modality": "epigenomics"
+      },
+      {
+        "feature": "proteomics__prot_3",
+        "signal_score": 0.1640246226351766,
+        "modality": "proteomics"
+      },
+      {
+        "feature": "proteomics__prot_1",
+        "signal_score": 0.15621410471627825,
+        "modality": "proteomics"
+      }
+    ]
+  },
+  "causal_engine": {
+    "available": true,
+    "message": "Confounder-adjusted cross-modality causal candidate scoring completed.",
+    "causal_claim": "hypothesis_only",
+    "method": {
+      "estimator": "OLS with confounder adjustment",
+      "multiple_testing": "Benjamini-Hochberg FDR",
+      "modality_pairing": "adjacent in biological order"
+    },
+    "top_candidates": [
+      {
+        "source_feature": "transcriptomics__gene_2",
+        "target_feature": "proteomics__prot_12",
+        "source_modality": "transcriptomics",
+        "target_modality": "proteomics",
+        "standardized_effect": 0.21719706736550862,
+        "p_value": 0.009763465298038732,
+        "q_value": 0.3823804496402552,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Knockdown/overexpression experiment targeting transcript 'transcriptomics__gene_2'."
+      },
+      {
+        "source_feature": "transcriptomics__gene_4",
+        "target_feature": "proteomics__prot_1",
+        "source_modality": "transcriptomics",
+        "target_modality": "proteomics",
+        "standardized_effect": 0.182452260118473,
+        "p_value": 0.019638512490496085,
+        "q_value": 0.3823804496402552,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Knockdown/overexpression experiment targeting transcript 'transcriptomics__gene_4'."
+      },
+      {
+        "source_feature": "transcriptomics__gene_1",
+        "target_feature": "proteomics__prot_19",
+        "source_modality": "transcriptomics",
+        "target_modality": "proteomics",
+        "standardized_effect": 0.18095650448963013,
+        "p_value": 0.028136652259829642,
+        "q_value": 0.4644099614492904,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Knockdown/overexpression experiment targeting transcript 'transcriptomics__gene_1'."
+      },
+      {
+        "source_feature": "transcriptomics__gene_2",
+        "target_feature": "proteomics__prot_2",
+        "source_modality": "transcriptomics",
+        "target_modality": "proteomics",
+        "standardized_effect": 0.1678460570132369,
+        "p_value": 0.030733012154732453,
+        "q_value": 0.4644099614492904,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Knockdown/overexpression experiment targeting transcript 'transcriptomics__gene_2'."
+      },
+      {
+        "source_feature": "proteomics__prot_1",
+        "target_feature": "meta__latent_cluster",
+        "source_modality": "proteomics",
+        "target_modality": "meta",
+        "standardized_effect": 0.1240051314177509,
+        "p_value": 0.0024794958769018827,
+        "q_value": 0.33721143925865604,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Protein inhibition/activation assay for 'proteomics__prot_1'."
+      },
+      {
+        "source_feature": "epigenomics__peak_4",
+        "target_feature": "transcriptomics__gene_5",
+        "source_modality": "epigenomics",
+        "target_modality": "transcriptomics",
+        "standardized_effect": 0.12956302540984435,
+        "p_value": 0.019681346672660194,
+        "q_value": 0.3823804496402552,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Chromatin-state perturbation (CRISPRi/a or epigenetic modifier) for 'epigenomics__peak_4'."
+      },
+      {
+        "source_feature": "epigenomics__peak_4",
+        "target_feature": "transcriptomics__gene_4",
+        "source_modality": "epigenomics",
+        "target_modality": "transcriptomics",
+        "standardized_effect": 0.12853369101007064,
+        "p_value": 0.017737898504064598,
+        "q_value": 0.3823804496402552,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Chromatin-state perturbation (CRISPRi/a or epigenetic modifier) for 'epigenomics__peak_4'."
+      },
+      {
+        "source_feature": "epigenomics__peak_2",
+        "target_feature": "transcriptomics__gene_3",
+        "source_modality": "epigenomics",
+        "target_modality": "transcriptomics",
+        "standardized_effect": 0.12850726835714238,
+        "p_value": 0.018303320134465118,
+        "q_value": 0.3823804496402552,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Chromatin-state perturbation (CRISPRi/a or epigenetic modifier) for 'epigenomics__peak_2'."
+      },
+      {
+        "source_feature": "proteomics__prot_2",
+        "target_feature": "meta__latent_cluster",
+        "source_modality": "proteomics",
+        "target_modality": "meta",
+        "standardized_effect": 0.11564519766511727,
+        "p_value": 0.005253202960229242,
+        "q_value": 0.35721780129558844,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Protein inhibition/activation assay for 'proteomics__prot_2'."
+      },
+      {
+        "source_feature": "transcriptomics__gene_5",
+        "target_feature": "proteomics__prot_2",
+        "source_modality": "transcriptomics",
+        "target_modality": "proteomics",
+        "standardized_effect": 0.13781996690248183,
+        "p_value": 0.06894513877069275,
+        "q_value": 0.5703669021982041,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Knockdown/overexpression experiment targeting transcript 'transcriptomics__gene_5'."
+      },
+      {
+        "source_feature": "transcriptomics__gene_1",
+        "target_feature": "proteomics__prot_2",
+        "source_modality": "transcriptomics",
+        "target_modality": "proteomics",
+        "standardized_effect": 0.13646171918955946,
+        "p_value": 0.07548973705564466,
+        "q_value": 0.5703669021982041,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Knockdown/overexpression experiment targeting transcript 'transcriptomics__gene_1'."
+      },
+      {
+        "source_feature": "transcriptomics__gene_5",
+        "target_feature": "proteomics__prot_12",
+        "source_modality": "transcriptomics",
+        "target_modality": "proteomics",
+        "standardized_effect": 0.13688073820036153,
+        "p_value": 0.09588948119556595,
+        "q_value": 0.6005515076680252,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Knockdown/overexpression experiment targeting transcript 'transcriptomics__gene_5'."
+      },
+      {
+        "source_feature": "epigenomics__peak_1",
+        "target_feature": "transcriptomics__gene_1",
+        "source_modality": "epigenomics",
+        "target_modality": "transcriptomics",
+        "standardized_effect": 0.11420578033035458,
+        "p_value": 0.039405094015274145,
+        "q_value": 0.5359092786077284,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Chromatin-state perturbation (CRISPRi/a or epigenetic modifier) for 'epigenomics__peak_1'."
+      },
+      {
+        "source_feature": "epigenomics__peak_2",
+        "target_feature": "transcriptomics__gene_2",
+        "source_modality": "epigenomics",
+        "target_modality": "transcriptomics",
+        "standardized_effect": 0.10832644510535669,
+        "p_value": 0.043802939132167706,
+        "q_value": 0.541563611088619,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Chromatin-state perturbation (CRISPRi/a or epigenetic modifier) for 'epigenomics__peak_2'."
+      },
+      {
+        "source_feature": "epigenomics__peak_1",
+        "target_feature": "transcriptomics__gene_3",
+        "source_modality": "epigenomics",
+        "target_modality": "transcriptomics",
+        "standardized_effect": 0.10702950814168487,
+        "p_value": 0.054079587212501945,
+        "q_value": 0.5573414666715202,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Chromatin-state perturbation (CRISPRi/a or epigenetic modifier) for 'epigenomics__peak_1'."
+      },
+      {
+        "source_feature": "epigenomics__peak_0",
+        "target_feature": "transcriptomics__gene_4",
+        "source_modality": "epigenomics",
+        "target_modality": "transcriptomics",
+        "standardized_effect": 0.10574343361670029,
+        "p_value": 0.05315780524075309,
+        "q_value": 0.5573414666715202,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Chromatin-state perturbation (CRISPRi/a or epigenetic modifier) for 'epigenomics__peak_0'."
+      },
+      {
+        "source_feature": "epigenomics__peak_2",
+        "target_feature": "transcriptomics__gene_5",
+        "source_modality": "epigenomics",
+        "target_modality": "transcriptomics",
+        "standardized_effect": 0.10489793063270547,
+        "p_value": 0.05737338627500943,
+        "q_value": 0.5573414666715202,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Chromatin-state perturbation (CRISPRi/a or epigenetic modifier) for 'epigenomics__peak_2'."
+      },
+      {
+        "source_feature": "transcriptomics__gene_5",
+        "target_feature": "proteomics__prot_1",
+        "source_modality": "transcriptomics",
+        "target_modality": "proteomics",
+        "standardized_effect": 0.12088106392304393,
+        "p_value": 0.11438978660809918,
+        "q_value": 0.6447719234166834,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Knockdown/overexpression experiment targeting transcript 'transcriptomics__gene_5'."
+      },
+      {
+        "source_feature": "epigenomics__peak_0",
+        "target_feature": "transcriptomics__gene_0",
+        "source_modality": "epigenomics",
+        "target_modality": "transcriptomics",
+        "standardized_effect": 0.09545669634404895,
+        "p_value": 0.07231859869326218,
+        "q_value": 0.5703669021982041,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Chromatin-state perturbation (CRISPRi/a or epigenetic modifier) for 'epigenomics__peak_0'."
+      },
+      {
+        "source_feature": "epigenomics__peak_5",
+        "target_feature": "transcriptomics__gene_1",
+        "source_modality": "epigenomics",
+        "target_modality": "transcriptomics",
+        "standardized_effect": -0.09374191894861868,
+        "p_value": 0.06559110939005186,
+        "q_value": 0.5703669021982041,
+        "hypothesis_strength": "low",
+        "intervention_hint": "Chromatin-state perturbation (CRISPRi/a or epigenetic modifier) for 'epigenomics__peak_5'."
+      }
+    ],
+    "intervention_plan": [
+      {
+        "target": "transcriptomics__gene_2",
+        "source_modality": "transcriptomics",
+        "proposed_intervention": "Knockdown/overexpression experiment targeting transcript 'transcriptomics__gene_2'.",
+        "expected_downstream_readout": "proteomics__prot_12",
+        "priority": "low"
+      },
+      {
+        "target": "transcriptomics__gene_4",
+        "source_modality": "transcriptomics",
+        "proposed_intervention": "Knockdown/overexpression experiment targeting transcript 'transcriptomics__gene_4'.",
+        "expected_downstream_readout": "proteomics__prot_1",
+        "priority": "low"
+      },
+      {
+        "target": "transcriptomics__gene_1",
+        "source_modality": "transcriptomics",
+        "proposed_intervention": "Knockdown/overexpression experiment targeting transcript 'transcriptomics__gene_1'.",
+        "expected_downstream_readout": "proteomics__prot_19",
+        "priority": "low"
+      },
+      {
+        "target": "transcriptomics__gene_2",
+        "source_modality": "transcriptomics",
+        "proposed_intervention": "Knockdown/overexpression experiment targeting transcript 'transcriptomics__gene_2'.",
+        "expected_downstream_readout": "proteomics__prot_2",
+        "priority": "low"
+      },
+      {
+        "target": "proteomics__prot_1",
+        "source_modality": "proteomics",
+        "proposed_intervention": "Protein inhibition/activation assay for 'proteomics__prot_1'.",
+        "expected_downstream_readout": "meta__latent_cluster",
+        "priority": "low"
+      },
+      {
+        "target": "epigenomics__peak_4",
+        "source_modality": "epigenomics",
+        "proposed_intervention": "Chromatin-state perturbation (CRISPRi/a or epigenetic modifier) for 'epigenomics__peak_4'.",
+        "expected_downstream_readout": "transcriptomics__gene_5",
+        "priority": "low"
+      },
+      {
+        "target": "epigenomics__peak_4",
+        "source_modality": "epigenomics",
+        "proposed_intervention": "Chromatin-state perturbation (CRISPRi/a or epigenetic modifier) for 'epigenomics__peak_4'.",
+        "expected_downstream_readout": "transcriptomics__gene_4",
+        "priority": "low"
+      },
+      {
+        "target": "epigenomics__peak_2",
+        "source_modality": "epigenomics",
+        "proposed_intervention": "Chromatin-state perturbation (CRISPRi/a or epigenetic modifier) for 'epigenomics__peak_2'.",
+        "expected_downstream_readout": "transcriptomics__gene_3",
+        "priority": "low"
+      }
+    ],
+    "limitations": [
+      "Observational inference only; causal direction is still hypothesis-level.",
+      "Perturbation or longitudinal validation is required before mechanistic claims."
+    ]
+  },
+  "constraints_assessment": {
+    "batch_effect_entanglement": {
+      "available": true,
+      "batch_silhouette": -0.003980277380997123,
+      "risk_level": "low",
+      "interpretation": "Higher means embedding is separable by batch labels and technical entanglement risk is higher."
+    },
+    "modality_asymmetry": {
+      "confidence_by_modality": {
+        "meta": 0.5546994646944985,
+        "transcriptomics": 0.8900052927165554,
+        "epigenomics": 0.3783858646074197,
+        "proteomics": 0.5254402725953545
+      },
+      "asymmetry_index": 0.5116194281091357
+    },
+    "finite_data_regime": {
+      "average_sparsity": 0.2476554708925455,
+      "average_missingness": 0.06413612565445026
+    },
+    "causal_ambiguity": {
+      "status": "present",
+      "note": "Associational patterns only; causal claims require perturbation or longitudinal data."
+    }
+  },
+  "recommendations": [
+    "Cluster structure is usable; proceed with per-cluster marker and pathway enrichment analyses.",
+    "Treat all outputs as hypothesis generation; validate with perturbation or temporal experiments."
+  ]
+}

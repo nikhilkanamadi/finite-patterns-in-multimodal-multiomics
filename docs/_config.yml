@@ -1,0 +1,7 @@
+title: Agentic Multiomics Docs
+description: Architecture, representation mapping, and implementation references for the Agentic Multiomics Integrator.
+theme: minima
+markdown: kramdown
+kramdown:
+  input: GFM
+show_excerpts: false

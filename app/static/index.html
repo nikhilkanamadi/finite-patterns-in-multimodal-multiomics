@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agentic Multiomics Integrator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg-layer"></div>
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>Agentic Multiomics Integrator</span>
+      </div>
+      <nav class="topnav">
+        <a href="#bioscene">3D Bio Scene</a>
+        <a href="#approach">Approach</a>
+        <a href="#constraints">Constraints</a>
+        <a href="#console">Live Console</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero reveal">
+        <p class="kicker">Multimodal Multiomics Intelligence</p>
+        <h1>Built to integrate noisy, mosaic omics data with transparent agentic reasoning.</h1>
+        <p class="lead">
+          This application orchestrates modality profiling, weighted fusion, batch-risk scoring,
+          clustering, and interpretability into one reproducible analysis flow.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn ghost" href="#bioscene">Explore 3D Biology</a>
+        </div>
+      </section>
+
+      <section id="bioscene" class="panel reveal bio-panel">
+        <div class="bio-top">
+          <div>
+            <h2>Omics Pattern Nexus (3D)</h2>
+            <p class="sub">
+              A linked 3D system that maps omics layers to paper-defined pattern mechanisms and representation lenses.
+            </p>
+          </div>
+          <div class="bio-actions stacked">
+            <div class="ctrl-group">
+              <span>View</span>
+              <button class="btn ghost mode-btn active" data-mode="nexus">Nexus</button>
+              <button class="btn ghost mode-btn" data-mode="omics_flow">Omics Flow</button>
+              <button class="btn ghost mode-btn" data-mode="pattern_mechanisms">Pattern Mechanisms</button>
+            </div>
+            <div class="ctrl-group">
+              <span>Lens</span>
+              <button class="btn ghost lens-btn active" data-lens="geometry">3D</button>
+              <button class="btn ghost lens-btn" data-lens="kv">Key-Value</button>
+              <button class="btn ghost lens-btn" data-lens="vector">Vector</button>
+              <button class="btn ghost lens-btn" data-lens="graph">Graph</button>
+            </div>
+            <div class="ctrl-group">
+              <span>Constraint Overlay</span>
+              <button class="btn ghost constraint-btn" data-constraint="batch">Batch</button>
+              <button class="btn ghost constraint-btn" data-constraint="asymmetry">Asymmetry</button>
+              <button class="btn ghost constraint-btn" data-constraint="causal">Causal</button>
+              <button class="btn ghost constraint-btn" data-constraint="finite">Finite Data</button>
+              <button class="btn ghost constraint-btn active" data-constraint="none">None</button>
+            </div>
+            <div class="ctrl-group">
+              <span>Focus</span>
+              <button class="btn ghost bio-focus" data-target="genomics">Genomics</button>
+              <button class="btn ghost bio-focus" data-target="epigenomics">Epigenomics</button>
+              <button class="btn ghost bio-focus" data-target="transcriptomics">Transcriptomics</button>
+              <button class="btn ghost bio-focus" data-target="proteomics">Proteomics</button>
+              <button class="btn ghost bio-focus" data-target="metabolomics">Metabolomics</button>
+              <button class="btn ghost bio-focus" data-target="cell">Cell</button>
+              <button class="btn ghost bio-focus" data-target="tissue">Tissue</button>
+              <button class="btn ghost bio-focus active" data-target="all">All</button>
+            </div>
+          </div>
+        </div>
+        <div class="bio-canvas-wrap">
+          <canvas id="bioCanvas"></canvas>
+          <div id="bioLabels" class="bio-label-layer"></div>
+          <div id="bioHotspots" class="bio-hotspot-layer"></div>
+          <div class="record-panel">
+            <button id="recordBtn" class="btn ghost">Start WebM Recording</button>
+            <button id="stopRecordBtn" class="btn ghost">Stop & Save</button>
+          </div>
+        </div>
+        <div class="bio-info-grid">
+          <article class="bio-note" id="bioNote">
+            <h3>Interactive Notes</h3>
+            <p>Click a hotspot to inspect how one omics layer links to pattern mechanisms and representation-specific artifacts.</p>
+          </article>
+          <article class="bio-note">
+            <h3>Scroll Navigation</h3>
+            <p>Scroll cycles focus through linked nodes in this order: Genomics -> Epigenomics -> Transcriptomics -> Proteomics -> Metabolomics -> Cell -> Tissue.</p>
+          </article>
+          <article class="bio-note pattern-viz">
+            <h3>Pattern Representation Atlas</h3>
+            <div class="pattern-actions">
+              <button class="btn ghost pattern-btn" data-pattern="dimensionality_reduction">Dimensionality Reduction</button>
+              <button class="btn ghost pattern-btn" data-pattern="multi_view_alignment">Multi-View Alignment</button>
+              <button class="btn ghost pattern-btn" data-pattern="graph_structured_learning">Graph Structured Learning</button>
+              <button class="btn ghost pattern-btn" data-pattern="foundation_models">Foundation Models</button>
+              <button class="btn ghost pattern-btn" data-pattern="generative_synthesis">Generative Synthesis</button>
+            </div>
+            <div id="patternNote" class="pattern-note"></div>
+          </article>
+          <article class="bio-note">
+            <h3>Lens Details</h3>
+            <div id="lensNote" class="pattern-note"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="bioobjects" class="panel reveal bio-panel">
+        <div class="bio-top">
+          <div>
+            <h2>Biological Objects Visualizer (3D)</h2>
+            <p class="sub">
+              Separate interactive view for biological structures to support broader multiomics intuition:
+              DNA, RNA, Protein, Cell, Tissue, plus Epigenome and Metabolites.
+            </p>
+          </div>
+          <div class="ctrl-group">
+            <span>Object</span>
+            <button class="btn ghost obj-btn active" data-obj="dna">DNA</button>
+            <button class="btn ghost obj-btn" data-obj="epigenome">Epigenome</button>
+            <button class="btn ghost obj-btn" data-obj="rna">RNA</button>
+            <button class="btn ghost obj-btn" data-obj="protein">Protein</button>
+            <button class="btn ghost obj-btn" data-obj="metabolite">Metabolite</button>
+            <button class="btn ghost obj-btn" data-obj="cell">Cell</button>
+            <button class="btn ghost obj-btn" data-obj="tissue">Tissue</button>
+          </div>
+        </div>
+        <div class="bio-canvas-wrap">
+          <canvas id="bioScaleCanvas"></canvas>
+          <div id="objMetricTooltip" class="metric-tooltip" aria-live="polite"></div>
+          <div class="record-panel">
+            <button id="recordObjBtn" class="btn ghost">Start WebM Recording</button>
+            <button id="stopRecordObjBtn" class="btn ghost">Stop & Save</button>
+          </div>
+        </div>
+        <article class="bio-note" id="objNote">
+          <h3>Object Note</h3>
+          <p>Select an object to view how it maps to a multiomics layer and interpretation context.</p>
+        </article>
+      </section>
+
+      <section id="approach" class="panel reveal">
+        <h2>Functional Approach</h2>
+        <div class="pipeline">
+          <article class="step"><span>01</span><h3>Profile Modalities</h3><p>Quantifies sparsity, missingness, variance, and modality confidence.</p></article>
+          <article class="step"><span>02</span><h3>Mosaic Merge</h3><p>Aligns heterogeneous sample coverage across modalities via outer joins.</p></article>
+          <article class="step"><span>03</span><h3>Weighted Embedding</h3><p>Builds confidence-aware joint representation before unsupervised learning.</p></article>
+          <article class="step"><span>04</span><h3>Cluster & Explain</h3><p>Finds structure and ranks features with strongest cluster-level signal.</p></article>
+          <article class="step"><span>05</span><h3>Risk Assessment</h3><p>Scores batch entanglement and reports recommendation-oriented constraints.</p></article>
+        </div>
+      </section>
+
+      <section id="constraints" class="panel reveal">
+        <h2>Constraint-Aware Design</h2>
+        <div class="constraint-grid">
+          <article><h3>Batch Effect Entanglement</h3><p>Batch silhouette scoring estimates technical separation in latent space.</p></article>
+          <article><h3>Modality Asymmetry</h3><p>Per-modality confidence weighting reduces domination by noisy modalities.</p></article>
+          <article><h3>Causal Ambiguity</h3><p>Outputs are explicitly framed as associational, not causal, hypotheses.</p></article>
+          <article><h3>Finite Data Regimes</h3><p>Sparsity and missingness are surfaced to bound interpretive confidence.</p></article>
+        </div>
+      </section>
+
+      <section id="console" class="panel reveal">
+        <h2>Live Analysis Console</h2>
+        <p class="sub">Paste request JSON and run real-time analysis through <code>POST /analyze</code>.</p>
+        <div class="console-wrap">
+          <div class="editor-block">
+            <label for="requestJson">Request JSON</label>
+            <textarea id="requestJson" spellcheck="false"></textarea>
+            <div class="actions">
+              <button id="runBtn" class="btn">Run Analysis</button>
+              <button id="clearBtn" class="btn ghost">Clear</button>
+            </div>
+          </div>
+          <div class="result-block">
+            <div class="metrics" id="metrics"></div>
+            <label>Feature Annotations</label>
+            <div id="featureAnnotations" class="feature-annotations">
+              Run analysis to see top annotated features by cluster signal.
+            </div>
+            <label for="responseJson">Response</label>
+            <pre id="responseJson" aria-live="polite">Awaiting run...</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Agentic Multiomics Integrator v0.1.0</p>
+      <a href="/health">Health</a>
+    </footer>
+
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>
